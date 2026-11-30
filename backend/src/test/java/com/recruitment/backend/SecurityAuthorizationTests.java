@@ -3,7 +3,6 @@ package com.recruitment.backend;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.context.WebApplicationContext;
 import jakarta.servlet.Filter;
 import org.springframework.test.web.servlet.MockMvc;
