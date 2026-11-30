@@ -1,6 +1,5 @@
 package com.recruitment.backend.controller;
 
-import com.recruitment.backend.entity.Application;
 import com.recruitment.backend.entity.Resume;
 import com.recruitment.backend.entity.User;
 import com.recruitment.backend.repository.ApplicationRepository;

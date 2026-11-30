@@ -1,6 +1,5 @@
 package com.recruitment.backend.dto.jobseeker;
 
-import com.recruitment.backend.entity.Skill;
 import lombok.Builder;
 import lombok.Getter;
 

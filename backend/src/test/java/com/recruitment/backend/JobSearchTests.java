@@ -1,11 +1,12 @@
 package com.recruitment.backend;
 
 import com.recruitment.backend.controller.JobController;
-import com.recruitment.backend.dto.job.JobSummaryResponse;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -23,7 +24,7 @@ class JobSearchTests {
         var expectedIds = jdbc.queryForList(
                 "SELECT id FROM jobs WHERE status IN ('OPEN', 'PUBLISHED') ORDER BY id", Long.class);
         var jobs = controller.searchJobs(null, null, null).getBody().getData();
-        assertEquals(expectedIds, jobs.stream().map(JobSummaryResponse::getId).sorted().toList());
+        assertEquals(expectedIds, jobs.stream().map(job -> Objects.requireNonNull(job).getId()).sorted().toList());
         for (var job : jobs) {
             assertEquals(job.getId(), controller.getJob(job.getId()).getBody().getData().getId());
         }
